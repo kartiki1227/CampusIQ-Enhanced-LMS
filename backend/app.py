@@ -33,8 +33,9 @@ CORS(
             'origins': [
                 'http://localhost:5173',
                 'http://127.0.0.1:5173',
-                'https://campus-iq-6pxdr27ip-kk-b051.vercel.app',
-                'https://campus-iq-lms-git-main-kk-b051.vercel.app'
+              'https://campus-iq-6pxdr27ip-kk-b051.vercel.app',
+'https://campus-iq-lms-git-main-kk-b051.vercel.app',
+'https://campus-iq-enhanced-lms.vercel.app'
             ]
         }
     },
