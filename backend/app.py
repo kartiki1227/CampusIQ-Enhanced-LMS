@@ -38,6 +38,7 @@ CORS(
               'https://campus-iq-6pxdr27ip-kk-b051.vercel.app',
 'https://campus-iq-lms-git-main-kk-b051.vercel.app',
 'https://campus-iq-enhanced-lms.vercel.app'
+'https://campus-iq-enhanced-6hg1gxew3-kk-b051.vercel.app',
             ]
         }
     },
