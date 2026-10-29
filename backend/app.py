@@ -26,6 +26,8 @@ app.config['MAX_CONTENT_LENGTH'] = 12 * 1024 * 1024
 
 db = SQLAlchemy(app)
 
+# Allow local development, the production Vercel domain, and preview deployments
+# created for this CampusIQ Vercel project. Keep API routes under /api/* only.
 CORS(
     app,
     resources={
@@ -33,12 +35,17 @@ CORS(
             'origins': [
                 'http://localhost:5173',
                 'http://127.0.0.1:5173',
+                'https://campus-iq-enhanced-lms.vercel.app',
+                r'https://campus-iq-enhanced-[a-z0-9-]+-kk-b051\.vercel\.app',
+                # Older preview domains retained for compatibility.
                 'https://campus-iq-6pxdr27ip-kk-b051.vercel.app',
-                'https://campus-iq-lms-git-main-kk-b051.vercel.app'
-            ]
+                'https://campus-iq-lms-git-main-kk-b051.vercel.app',
+            ],
+            'allow_headers': ['Content-Type', 'Authorization'],
+            'methods': ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
         }
     },
-    supports_credentials=True
+    supports_credentials=True,
 )
 serializer = URLSafeTimedSerializer(app.config['SECRET_KEY'])
 

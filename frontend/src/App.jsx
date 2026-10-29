@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import { BookOpen, LayoutDashboard, CalendarDays, ClipboardCheck, FileText, Bell, Users, GraduationCap, Settings, LogOut, Search, Plus, Menu, X, ArrowUpRight, Clock3, CheckCircle2, AlertCircle, Upload, ChevronRight, LibraryBig, ShieldCheck, CircleHelp, Sparkles } from 'lucide-react';
-const API=import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:5000/api' : 'https://campusiq-lms.onrender.com/api');
+const API=(import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:5000/api' : 'https://campusiq-enhanced-lms.onrender.com/api')).replace(/\/$/, '');
 async function api(path,{token,...opts}={}){const headers={...(opts.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(token?{Authorization:`Bearer ${token}`}:{})};const r=await fetch(API+path,{...opts,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Something went wrong.');return data;}
 const demoAccounts=[['Student','student@campusiq.local','Student@123'],['Professor','professor@campusiq.local','Professor@123'],['Super Admin','superadmin@campusiq.local','CampusIQ@123']];
 function App(){
