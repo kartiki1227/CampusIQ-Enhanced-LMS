@@ -31,18 +31,20 @@ db = SQLAlchemy(app)
 CORS(
     app,
     resources={
-      r'/api/*': {
-    'origins': [
-        'http://localhost:5173',
-        'http://127.0.0.1:5173',
-        'https://campus-iq-enhanced-lms.vercel.app',
-        'https://campus-iq-enhanced-6hg1gxew3-kk-b051.vercel.app',
-        'https://campus-iq-6pxdr27ip-kk-b051.vercel.app',
-        'https://campus-iq-lms-git-main-kk-b051.vercel.app',
-    ],
-    'allow_headers': ['Content-Type', 'Authorization'],
-    'methods': ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-},
+        r"/api/*": {
+            "origins": [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "https://campus-iq-enhanced-lms.vercel.app",
+                "https://campus-iq-enhanced-6hg1gxew3-kk-b051.vercel.app",
+                "https://campus-iq-6pxdr27ip-kk-b051.vercel.app",
+                "https://campus-iq-lms-git-main-kk-b051.vercel.app",
+            ],
+            "allow_headers": ["Content-Type", "Authorization"],
+            "methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        }
+    },
+    supports_credentials=True,
 )
 serializer = URLSafeTimedSerializer(app.config['SECRET_KEY'])
 
